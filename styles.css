@@ -1,0 +1,249 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --ink: #f7fbf1;
+  --muted: rgba(247, 251, 241, 0.72);
+  --panel: rgba(12, 20, 31, 0.54);
+  --line: rgba(255, 255, 255, 0.18);
+  --accent: #ffcf5d;
+  --leaf: #7bd88f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #081018;
+  color: var(--ink);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.garden-shell {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, #14233b 0%, #2d4460 34%, #637a75 64%, #182f25 100%);
+}
+
+#gardenCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: manipulation;
+}
+
+.garden-ui {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  width: min(1180px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding-top: 22px;
+  pointer-events: none;
+}
+
+.brand,
+.toolbar {
+  pointer-events: auto;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(18px) saturate(1.12);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 14px 10px 10px;
+  border-radius: 8px;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 48%, #ffdf68 0 16%, transparent 17%),
+    conic-gradient(from 0deg, #ff7aa5, #ffd166, #8de29c, #6bd3ff, #d9a0ff, #ff7aa5);
+  box-shadow: 0 0 24px rgba(255, 207, 93, 0.4);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  line-height: 1.1;
+  font-weight: 760;
+  letter-spacing: 0;
+}
+
+.brand p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.2;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.icon-button,
+.start-button {
+  appearance: none;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.icon-button:hover,
+.icon-button:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(255, 207, 93, 0.22);
+}
+
+.icon-button.is-active {
+  background: rgba(255, 207, 93, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(255, 222, 132, 0.46);
+}
+
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 132px;
+  height: 42px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ink);
+}
+
+.volume-control input {
+  width: 76px;
+  accent-color: var(--accent);
+}
+
+.start-button {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(34px, 8vh, 82px);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 168px;
+  max-width: calc(100vw - 40px);
+  min-height: 50px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #f7fbf1;
+  color: #142016;
+  font-weight: 780;
+  letter-spacing: 0;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.26);
+  transform: translateX(-50%);
+  transition:
+    transform 200ms ease,
+    opacity 200ms ease,
+    background 200ms ease;
+}
+
+.start-button:hover,
+.start-button:focus-visible {
+  background: #fff6cf;
+  outline: 0;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.start-button.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(12px);
+}
+
+@media (max-width: 680px) {
+  .garden-ui {
+    align-items: stretch;
+    flex-direction: column;
+    width: min(100vw - 24px, 440px);
+    padding-top: 12px;
+  }
+
+  .brand {
+    width: 100%;
+  }
+
+  .toolbar {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .volume-control {
+    flex: 1 1 118px;
+    min-width: 116px;
+  }
+
+  .volume-control input {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-button,
+  .start-button {
+    transition: none;
+  }
+}
